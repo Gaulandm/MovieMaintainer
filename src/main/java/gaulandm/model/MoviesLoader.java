@@ -9,8 +9,7 @@ import java.util.List;
  */
 public class MoviesLoader {
 
-    private static final String path = "C:\\Users\\gaula\\IdeaProjects\\" +
-            "MovieMaintainer\\src\\main\\resources\\movies.txt";
+    private static final String path = System.getProperty("user.home") + "/movies.txt";
 
     /**
      * Loads the movies from txt
