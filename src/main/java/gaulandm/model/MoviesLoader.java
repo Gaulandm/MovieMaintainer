@@ -4,11 +4,20 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Responsible for saving the movies list into a txt file
+ */
 public class MoviesLoader {
 
     private static final String path = "C:\\Users\\gaula\\IdeaProjects\\" +
             "MovieMaintainer\\src\\main\\resources\\movies.txt";
 
+    /**
+     * Loads the movies from txt
+     * @return the movies loaded from txt
+     * @throws IOException if there's an invalid txt
+     * @throws ClassNotFoundException if it couldn't read valid object from txt
+     */
     public List<Movie> load() throws IOException, ClassNotFoundException {
         List<Movie> movies = new ArrayList<>();
 
@@ -29,6 +38,10 @@ public class MoviesLoader {
         return movies;
     }
 
+    /**
+     * Creates a txt to write in if not present
+     * @throws IOException if the path is wrong
+     */
     private void init() throws IOException {
         ObjectOutputStream os = new ObjectOutputStream(new FileOutputStream(path));
 
@@ -37,6 +50,11 @@ public class MoviesLoader {
         os.close();
     }
 
+    /**
+     * Saves the movies in the txt
+     * @param movies the movies to be saved
+     * @throws IOException if the path is wrong
+     */
     public void save(List<Movie> movies) throws IOException {
 
         ObjectOutputStream os = new ObjectOutputStream(new FileOutputStream(path));

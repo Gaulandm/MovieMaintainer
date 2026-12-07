@@ -4,23 +4,30 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
 
-
+/**
+ * Dialog responsible for removing any users from a specific movie
+ */
 public class SeeUsersDialog extends JDialog {
 
     private final JPanel actionsPane;
     private final ActionListener listener;
 
 
-
+    /**
+     * Initializes the default values for dialog
+     * @param frame the dialog will be relative to this
+     * @param listener this what buttons of the dialog will listen
+     */
     public SeeUsersDialog(JFrame frame, ActionListener listener) {
         super(frame, true);
+        setLocationRelativeTo(frame);
         setPreferredSize(new Dimension(300, 300));
         setTitle("Users of Movie");
 
         this.listener = listener;
         this.actionsPane = new JPanel();
 
-        JButton back = createBackButton(frame);
+        JButton back = createBackButton();
 
         JPanel scrollPane = new JPanel(new BorderLayout());
 
@@ -33,7 +40,12 @@ public class SeeUsersDialog extends JDialog {
         pack();
     }
 
-    public void setUser(String name, int movieIndex)
+    /**
+     * Adds a new user to dialog
+     * @param name user's name
+     * @param movieIndex the movie index the user is registered to
+     */
+    public void addUser(String name, int movieIndex)
     {
         JLabel label = new JLabel(name);
         JButton button = new JButton("Remove");
@@ -45,24 +57,37 @@ public class SeeUsersDialog extends JDialog {
         actionsPane.add(button);
     }
 
-    private JButton createBackButton(JFrame frame) {
-        setLocationRelativeTo(frame);
+    /**
+     * Creates the button for getting back to menu
+     * @return the back button
+     */
+    private JButton createBackButton() {
         JButton back = new JButton("Back");
         back.setActionCommand("BackSeeUsers");
         back.addActionListener(listener);
         return back;
     }
 
+    /**
+     * Removes users the dialog has added
+     */
     public void removeUsers() {
         actionsPane.removeAll();
     }
 
+    /**
+     * Refreshes the dialog to see changes (revalidate is needed for scrollbar)
+     */
     public void refreshPane() {
         revalidate();
         repaint();
         pack();
     }
 
+    /**
+     * Open or closes the given dialog
+     * @param visibility true if open false if not
+     */
     public void setVisibility(boolean visibility) {
         setVisible(visibility);
     }

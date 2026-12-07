@@ -2,8 +2,9 @@ package gaulandm;
 
 import javax.swing.*;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+/**
+ * Entry point of the program
+ */
 public class Main {
     static void main() {
         SwingUtilities.invokeLater(() -> {

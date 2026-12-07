@@ -11,7 +11,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-
+/**
+ * Responsible for creating movies with gui
+ */
 public class CreateDialog extends JDialog {
 
 
@@ -19,7 +21,11 @@ public class CreateDialog extends JDialog {
     private final JPanel labelPane;
     private final JPanel fieldPane;
 
-
+    /**
+     * Initializes the dialog's default values
+     * @param frame the dialog will be relative to this
+     * @param listener this what buttons of the dialog will listen
+     */
     public CreateDialog(JFrame frame, ActionListener listener, MovieTableModel model) {
         super(frame, true);
         setLayout(new BorderLayout());
@@ -59,6 +65,11 @@ public class CreateDialog extends JDialog {
         pack();
     }
 
+    /**
+     * Adds the field necessary to get user input and then create the movie
+     * @param field the properties input of the movie
+     * @param labelName the title of the properties
+     */
     public void addField(JFormattedTextField field, String labelName) {
         JLabel label = new JLabel(labelName);
         field.setName(labelName);
@@ -69,6 +80,10 @@ public class CreateDialog extends JDialog {
         pack();
     }
 
+    /**
+     * Opens or closes the dialog
+     * @param enabled true of opened
+     */
     public void setVisibility(boolean enabled) {
         setVisible(enabled);
 
@@ -80,7 +95,10 @@ public class CreateDialog extends JDialog {
 
     }
 
-
+    /**
+     * Returns all the values fields contain
+     * @return hashmap that key is title of the field and data is the value
+     */
     public HashMap<String, Object> getContent() {
         HashMap<String, Object> datas = new HashMap<>();
         for (JFormattedTextField field : fields) {

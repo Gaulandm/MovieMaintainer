@@ -4,8 +4,10 @@ import gaulandm.view.TextFieldCreator;
 
 import javax.swing.*;
 
+/**
+ * Properties that are meant to be only changed by update or by nothing
+ */
 public abstract class ReadOnlyProperty extends AbstractColumnProperty {
-
 
     public ReadOnlyProperty(String title, Class<?> type) {
         super(title, type, false);
@@ -28,6 +30,5 @@ public abstract class ReadOnlyProperty extends AbstractColumnProperty {
     public JFormattedTextField getField() {
         return TextFieldCreator.createTextField(null);
     }
-
 
 }

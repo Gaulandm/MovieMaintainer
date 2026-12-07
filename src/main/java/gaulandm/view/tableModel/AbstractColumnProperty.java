@@ -2,6 +2,9 @@ package gaulandm.view.tableModel;
 
 import javax.swing.*;
 
+/**
+ * The general implementation of a property
+ */
 public abstract class AbstractColumnProperty implements ColumnProperty {
     private final String title;
     private final boolean editable;

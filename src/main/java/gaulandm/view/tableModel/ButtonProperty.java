@@ -2,6 +2,9 @@ package gaulandm.view.tableModel;
 
 import javax.swing.*;
 
+/**
+ * Properties that hold buttons
+ */
 public class ButtonProperty extends AbstractColumnProperty {
 
     public ButtonProperty(String title) {

@@ -5,10 +5,18 @@ import javax.swing.text.DefaultFormatter;
 import java.awt.*;
 import java.awt.event.ActionListener;
 
+/**
+ * Creates the gui to have the user the ability to change username
+ */
 public class ChangeUserNameDialog extends JDialog {
 
     private final JTextField field;
 
+    /**
+     * Initializes the dialog's default values
+     * @param frame the dialog will be relative to this
+     * @param listener this what buttons of the dialog will listen
+     */
     public ChangeUserNameDialog(JFrame frame, ActionListener listener) {
         super(frame, true);
         setTitle("Set Name");
@@ -40,15 +48,26 @@ public class ChangeUserNameDialog extends JDialog {
         pack();
     }
 
+    /**
+     * Opens or closes the dialog
+     * @param visibility true if opens
+     */
     public void setVisibility(boolean visibility) {
         setVisible(visibility);
     }
 
+    /**
+     * Gets the content of the field
+     * @return the value of the field
+     */
     public String getContent() {
         return field.getText();
     }
 
-
+    /**
+     * Sets the field to the appropriate value
+     * @param value the text the field will hold
+     */
     public void setContent(String value) {
         field.setText(value);
     }
