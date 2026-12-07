@@ -1,6 +1,5 @@
 package gaulandm;
 
-
 import javax.swing.*;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
@@ -9,7 +8,7 @@ public class Main {
     static void main() {
         SwingUtilities.invokeLater(() -> {
             try {
-                MenuPanel.createAndShowGUI();
+                new Controller();
             } catch (Exception e) {
                 System.out.println("Error occurred!");
             }

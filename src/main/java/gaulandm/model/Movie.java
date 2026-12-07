@@ -1,4 +1,4 @@
-package gaulandm;
+package gaulandm.model;
 
 
 import java.io.Serializable;
@@ -14,10 +14,6 @@ public class Movie implements Serializable {
     private int max;
     private final List<User> registeredUsers;
 
-    public Movie() {
-        this("", "", new Date(), 0);
-    }
-
     public Movie(String title, String room, Date date, int max) {
         this.title = title;
         this.room = room;
@@ -27,15 +23,9 @@ public class Movie implements Serializable {
         registeredUsers = new ArrayList<>();
     }
 
-
-
     public void removeUser(String name) {
 
         registeredUsers.removeIf((registeredUser) -> registeredUser.getName().equals(name));
-    }
-
-    public void removeUser(int index) {
-        registeredUsers.remove(index);
     }
 
     public void addUser(String name) {
@@ -99,6 +89,5 @@ public class Movie implements Serializable {
         }
         return false;
     }
-
 
 }

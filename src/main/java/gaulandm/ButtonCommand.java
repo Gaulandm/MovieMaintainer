@@ -1,4 +1,4 @@
-package gaulandm.table_model;
+package gaulandm;
 
 public interface ButtonCommand {
     void execute(int index);

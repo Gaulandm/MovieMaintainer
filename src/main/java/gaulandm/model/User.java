@@ -1,4 +1,4 @@
-package gaulandm;
+package gaulandm.model;
 
 import java.io.Serializable;
 
